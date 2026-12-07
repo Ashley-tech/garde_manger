@@ -36,6 +36,14 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener {
     lateinit var forgot : Button;
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val account = AccountManagement(this)
+        val compteId = account.getCompteId()
+        val compteEmail = account.getCompteEmail()
+        if (compteId != null && compteEmail != null) {
+            account.accountSessionManage(compteId, compteEmail)
+            return
+        }
+
         setContentView(R.layout.activity_login)
         signup = findViewById(R.id.signup_button)
         signup.setOnClickListener(this)
@@ -47,7 +55,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener {
         mdp = findViewById(R.id.editTextPassword)
         forgot = findViewById(R.id.forgot_button)
         forgot.setOnClickListener(this);
-        quitter = findViewById(R.id.quit_button)
+        quitter = findViewById(R.id.quit_button_login)
         quitter.setOnClickListener(this)
     }
 
@@ -82,7 +90,7 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener {
                     )
                 }
             }
-            R.id.quit_button -> {
+            R.id.quit_button_login -> {
                 finish();
             }
         }
@@ -180,10 +188,11 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener {
                         "L'adresse email et le mot de passe saisi corespond à un compte. Redirection...",
                         Toast.LENGTH_LONG
                     ).show()
-                    /*val intent = Intent(this@LoginActivity, NewPasswordActivity::class.java)
-                    intent.putExtra("idCompte",idc)
-                    intent.putExtra("mel",email.text.toString())
-                    startActivity(intent)*/
+                    val account = AccountManagement(this@LoginActivity)
+                    account.accountSessionManage(
+                        idc,
+                        email.text.toString()
+                    )
                 } else {
                     Toast.makeText(
                         this@LoginActivity,

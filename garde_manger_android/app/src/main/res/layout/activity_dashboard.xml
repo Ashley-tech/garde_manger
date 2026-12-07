@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".DashboardActivity">
+
+    <TextView
+        android:id="@+id/logodashboard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:layout_editor_absoluteX="194dp"
+        tools:layout_editor_absoluteY="43dp"
+        android:text="Garde-manger"
+        android:textColor="@color/bleu_nav"
+        android:textSize="25dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/dashboardtitle"/>
+
+    <TextView
+        android:id="@+id/dashboardtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bonjour ! 👋 Voici l'état de votre garde-manger."
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/logodashboard"
+        app:layout_constraintBottom_toTopOf="@id/produits_list"/>
+
+    <ListView
+        android:id="@+id/produits_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="13dp"
+        android:layout_marginTop="13dp"
+        android:layout_marginBottom="13dp"
+        android:layout_marginEnd="13dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@+id/nbProduitsTotal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/dashboardtitle" />
+
+    <TextView
+        android:id="@+id/nbProduitsTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nombre de produits :"
+        app:layout_constraintTop_toBottomOf="@id/produits_list"
+        app:layout_constraintBottom_toTopOf="@id/nbProduitsBientotPerimes"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/nbProduitsBientotPerimes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bientôt périmés :"
+        android:textColor="@color/orange"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/nbProduitsTotal"
+        app:layout_constraintBottom_toTopOf="@id/nbProduitsPerimes"/>
+
+    <TextView
+        android:id="@+id/nbProduitsPerimes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Produits périmés :"
+        android:textColor="@color/red"
+        app:layout_constraintBottom_toTopOf="@+id/new_product_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/nbProduitsBientotPerimes" />
+
+    <Button
+        android:id="@+id/info_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/bleu_nav_2"
+        android:text="Vos informations"
+        android:textColor="@color/grey_white_ea"
+        app:layout_constraintEnd_toStartOf="@id/new_product_button"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/new_product_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/bleu_nav_2"
+        android:text="Ajouter un produit"
+        android:textColor="@color/grey_white_ea"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/info_button"
+        app:layout_constraintEnd_toStartOf="@id/quit_button_dashboard"
+        tools:layout_editor_absoluteX="134dp" />
+
+    <Button
+        android:id="@+id/quit_button_dashboard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/grey_white_ea"
+        android:text="Quitter"
+        android:textColor="@color/bleu_nav_2"
+        app:layout_constraintStart_toEndOf="@id/new_product_button"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

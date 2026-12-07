@@ -88,12 +88,12 @@
         android:text="Se connecter"
         android:textColor="@color/white"
         app:layout_constraintBottom_toBottomOf="@id/signup_button"
-        app:layout_constraintEnd_toStartOf="@id/quit_button"
+        app:layout_constraintEnd_toStartOf="@id/quit_button_login"
         app:layout_constraintStart_toEndOf="@id/signup_button"
         app:layout_constraintTop_toTopOf="@id/signup_button" />
 
     <Button
-        android:id="@+id/quit_button"
+        android:id="@+id/quit_button_login"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/grey_white_ea"

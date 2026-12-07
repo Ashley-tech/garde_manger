@@ -9,5 +9,7 @@
     <color name="grey_white_ea">#EAF3FC</color>
     <color name="black_3">#333333</color>
     <color name="grey_7">#777777</color>
-    <color name="red">#d32f2f</color>
+    <color name="red">#ff0000</color>
+    <color name="orange">#FF4C0D</color>
+    <color name="green">#00FF00</color>
 </resources>

@@ -69,7 +69,7 @@ class AccountManagement(private val co: Context) {
         co.startActivity(intent)
     }
 
-    /*fun accountSessionManage(
+    fun accountSessionManage(
         compteId: String,
         compteEmail: String
     ) {
@@ -77,7 +77,7 @@ class AccountManagement(private val co: Context) {
         editor.putString(COMPTE_EMAIL, compteEmail)
         editor.apply()
 
-        val intent = Intent(co, MainMenuActivity::class.java)
+        val intent = Intent(co, DashboardActivity::class.java)
         intent.putExtra(COMPTE_ID, compteId)
         intent.putExtra(COMPTE_EMAIL, compteEmail)
 
@@ -90,7 +90,7 @@ class AccountManagement(private val co: Context) {
         if (!isAccountLogin()) {
             val intent = Intent(co, LoginActivity::class.java)
             co.startActivity(intent)
-            if (co is MainMenuActivity) {
+            if (co is DashboardActivity) {
                 co.finish()
             }
         }
@@ -100,6 +100,6 @@ class AccountManagement(private val co: Context) {
         editor.clear().apply()
         val intent = Intent(co, LoginActivity::class.java)
         co.startActivity(intent)
-        (co as ConfirmDeleteAccountActivity).finish()
-    }*/
+        (co as UserActivity).finish()
+    }
 }
