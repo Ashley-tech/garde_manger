@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">Garde-manger</string>
+    <string-array name="type_product_list">
+        <item value="">--Sélectionner un type--</item>
+        <item value="Boisson">Boisson</item>
+        <item value="Céréales">Céréales</item>
+        <item value="Épicerie salée">Épicerie salée</item>
+        <item value="Épicerie sucrée">Épicerie sucrée</item>
+        <item value="Pain">Pain</item>
+    </string-array>
 </resources>

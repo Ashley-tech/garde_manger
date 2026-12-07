@@ -81,7 +81,8 @@ class DashboardActivity : AppCompatActivity(), View.OnClickListener {
                 startActivity(i);
             }
             R.id.new_product_button -> {
-
+                i = Intent(this,NewProductActivity::class.java);
+                startActivity(i);
             }
         }
     }
@@ -176,9 +177,10 @@ class DashboardActivity : AppCompatActivity(), View.OnClickListener {
                 val map = HashMap<String, String>()
                 map["id"] = produit.getInt("id").toString()
                 map["libelle"] = produit.optString("libelle").takeIf { it != "null" } ?: ""
-                map["marque"] = produit.optString("marque").takeIf { it != "null" } ?: ""
-                map["dateConsommation"] = produit.optString("dateConsommation").takeIf { it != "null" } ?: ""
-                map["datePeremption"] = produit.optString("datePeremption").takeIf { it != "null" } ?: ""
+                map["marque"] = produit.optString("marque").takeIf { it != "null" && it != "" } ?: "(Pas de marque)"
+                map["type"] = produit.optString("type").takeIf { it != "null" } ?: ""
+                map["dateConsommation"] = produit.optString("dateConsommation").takeIf { it != "null" } ?: "(Non consommé)"
+                map["datePeremption"] = produit.optString("datePeremption").takeIf { it != "null" } ?: "(Non déterminé)"
                 val etat = produit.optString("etat").takeIf { it != "null" } ?: ""
                 map["etat"] = etat
 
@@ -437,7 +439,7 @@ class DashboardActivity : AppCompatActivity(), View.OnClickListener {
             item03.text = item["marque"]
             item04.text = "Type : "+item["type"]
             item05.text = "Date de consommation : "+item["dateConsommation"]
-            item06.text = "Date de préremption : "+item["datePeremption"]
+            item06.text = "Date de péremption : "+item["datePeremption"]
             item07.text = "État : "+item["etat"]
 
             val textColor = when (item["etat"]) {

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".NewProductActivity">
+
+    <TextView
+        android:id="@+id/logonewproduct"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Garde-manger"
+        android:textColor="@color/bleu_nav"
+        android:textSize="25dp"
+        app:layout_constraintBottom_toTopOf="@+id/newproducttitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/newproducttitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ajout d'un nouveau produit"
+        android:textSize="15dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/logonewproduct"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/editTextNomP" />
+
+    <EditText
+        android:id="@+id/editTextNomP"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Nom du produit*"
+        android:inputType="text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/newproducttitle"
+        app:layout_constraintBottom_toTopOf="@id/editTextMarque"/>
+
+    <EditText
+        android:id="@+id/editTextMarque"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Marque"
+        android:inputType="text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/editTextNomP"
+        app:layout_constraintBottom_toTopOf="@id/typeSpinner"/>
+
+    <Spinner
+        android:id="@+id/typeSpinner"
+        android:layout_width="290dp"
+        android:layout_height="44dp"
+        android:entries="@array/type_product_list"
+        app:layout_constraintBottom_toTopOf="@id/editTextDateC"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/editTextMarque" />
+
+    <EditText
+        android:id="@+id/editTextDateC"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Date de consommation"
+        android:inputType="date"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/typeSpinner"
+        app:layout_constraintBottom_toTopOf="@id/editTextDateP"/>
+
+    <EditText
+        android:id="@+id/editTextDateP"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Date de péremption"
+        android:inputType="date"
+        app:layout_constraintTop_toBottomOf="@id/editTextDateC"
+        app:layout_constraintBottom_toTopOf="@+id/addproduct_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/retour_addproduct_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/white"
+        android:text="Annuler"
+        android:textColor="@color/bleu_nav"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/editTextDateP"
+        app:layout_constraintEnd_toStartOf="@+id/addproduct_button"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/addproduct_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ajouter ce produit"
+        android:backgroundTint="@color/bleu_nav"
+        android:textColor="@color/white"
+        app:layout_constraintTop_toBottomOf="@id/editTextDateP"
+        app:layout_constraintStart_toEndOf="@id/retour_addproduct_button"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

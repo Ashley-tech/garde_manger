@@ -79,7 +79,7 @@
 
     <Button
         android:id="@+id/info_button"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/bleu_nav_2"
         android:text="Vos informations"
@@ -90,7 +90,7 @@
 
     <Button
         android:id="@+id/new_product_button"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/bleu_nav_2"
         android:text="Ajouter un produit"
@@ -102,7 +102,7 @@
 
     <Button
         android:id="@+id/quit_button_dashboard"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/grey_white_ea"
         android:text="Quitter"
