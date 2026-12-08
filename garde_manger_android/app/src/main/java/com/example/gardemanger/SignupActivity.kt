@@ -114,6 +114,10 @@ class SignupActivity : AppCompatActivity(), View.OnClickListener {
                     Toast.makeText(this, "Les 2 mots de passe saisis sont différents. Veuillez recommencer.", Toast.LENGTH_SHORT).show()
                     return
                 }
+                if (!mdp.text.toString().equals("") && (mdp.text.toString().length < 8 || mdp.text.toString().length > 50)){
+                    Toast.makeText(this, "Le mot de passe doit contenir entre 8 et 50 caractères.", Toast.LENGTH_SHORT).show()
+                    return
+                }
                 var regexD = Regex("^\\d{4}-\\d{2}-\\d{2}$")
                 if(!regexCheck(regexD,naissance.text.toString())) {
                     Toast.makeText(this, "Votre date de naissance ne respecte pas le format AAAA-MM-DD", Toast.LENGTH_SHORT).show()
