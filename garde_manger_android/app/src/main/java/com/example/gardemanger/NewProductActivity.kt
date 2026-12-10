@@ -11,6 +11,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.BufferedWriter
@@ -55,11 +56,30 @@ class NewProductActivity : AppCompatActivity(), View.OnClickListener {
         return re.matches(str)
     }
 
+    override fun onBackPressed() {
+        super.onBackPressed()
+            AlertDialog.Builder(this)
+                .setTitle("Création d'un nouveau produit")
+                .setMessage("Êtes-vous sûr de vouloir annuler la création du produit ?")
+                .setNegativeButton("Non", null)
+                .setPositiveButton("Oui") { _, _ ->
+                    finish()
+                }
+                .show()
+    }
+
     override fun onClick(v: View) {
         var i : Intent;
         when (v.getId()){
             R.id.retour_addproduct_button -> {
-                finish();
+                AlertDialog.Builder(this)
+                    .setTitle("Création d'un nouveau produit")
+                    .setMessage("Êtes-vous sûr de vouloir annuler la création du produit ?")
+                    .setNegativeButton("Non", null)
+                    .setPositiveButton("Oui") { _, _ ->
+                        finish()
+                    }
+                    .show()
             }
             R.id.addproduct_button -> {
                 if (nomE.text.toString().equals("")){

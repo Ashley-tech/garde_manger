@@ -12,6 +12,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.BufferedWriter
@@ -59,11 +60,30 @@ class NewPasswordActivity : AppCompatActivity(), View.OnClickListener {
         mel.setText("Mail : "+email);
     }
 
+    override fun onBackPressed() {
+        super.onBackPressed()
+        AlertDialog.Builder(this)
+            .setTitle("Création d'un nouveau mot de passe")
+            .setMessage("Êtes-vous sûr de vouloir revenir en arrière ?")
+            .setNegativeButton("Non", null)
+            .setPositiveButton("Oui") { _, _ ->
+                finish()
+            }
+            .show()
+    }
+
     override fun onClick(v: View) {
         var i: Intent;
         when (v.getId()) {
             R.id.retour_button_new_password -> {
-                finish();
+                    AlertDialog.Builder(this)
+                        .setTitle("Création d'un nouveau mot de passe")
+                        .setMessage("Êtes-vous sûr de vouloir revenir en arrière ?")
+                        .setNegativeButton("Non", null)
+                        .setPositiveButton("Oui") { _, _ ->
+                            finish()
+                        }
+                        .show()
             }
 
             R.id.newpwddisplaybutton -> {

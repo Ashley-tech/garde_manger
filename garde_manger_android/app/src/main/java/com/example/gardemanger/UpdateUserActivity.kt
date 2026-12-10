@@ -80,6 +80,18 @@ class UpdateUserActivity : AppCompatActivity(), View.OnClickListener {
         AsyncChargerInformations().execute()
     }
 
+    override fun onBackPressed() {
+        super.onBackPressed()
+        AlertDialog.Builder(this)
+            .setTitle("Modification de vos informations")
+            .setMessage("Êtes-vous sûr de vouloir annuler toutes les modifications ?")
+            .setNegativeButton("Non", null)
+            .setPositiveButton("Oui") { _, _ ->
+                finish()
+            }
+            .show()
+    }
+
     override fun onClick(v: View) {
         var i : Intent;
         when(v.getId()) {
