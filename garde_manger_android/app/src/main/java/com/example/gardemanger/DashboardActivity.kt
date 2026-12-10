@@ -16,6 +16,7 @@ import android.widget.Button
 import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
@@ -31,6 +32,13 @@ import java.util.concurrent.Callable
 import java.util.concurrent.Executors
 
 class DashboardActivity : AppCompatActivity(), View.OnClickListener {
+    private val updateProductLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                AsyncChargerProduits().execute()
+            }
+        }
+
     lateinit var quitter : Button;
     lateinit var infos : Button;
     lateinit var ajouter : Button;
@@ -58,18 +66,6 @@ class DashboardActivity : AppCompatActivity(), View.OnClickListener {
         email = am.getCompteEmail().toString()
         AsyncChargerProduits().execute()
     }
-    override fun onActivityResult(
-        requestCode: Int,
-        resultCode: Int,
-        data: Intent?
-    ) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == 1 && resultCode == RESULT_OK) {
-            Log.i("REFRESH", "Rechargement de vos produits")
-            AsyncChargerProduits().execute()
-        }
-    }
-
     override fun onClick(v: View) {
         var i: Intent;
         when (v.getId()) {
@@ -192,9 +188,16 @@ class DashboardActivity : AppCompatActivity(), View.OnClickListener {
                 list.add(map)
             }
 
-            val adapter = ProduitAdapter(this, list) { produitId ->
-                confirmerSuppressionProduit(produitId)
-            }
+            val adapter = ProduitAdapter(
+                this,
+                list,
+                onDeleteClick = { produitId -> confirmerSuppressionProduit(produitId) },
+                onUpdateClick = { produitId ->
+                    val intent = Intent(this, UpdateProductActivity::class.java)
+                    intent.putExtra("productId", produitId)
+                    updateProductLauncher.launch(intent)
+                }
+            )
             produitsListV.adapter = adapter
             produitsT.text = "Produits : ${jsonArray.length()}"
             produitsBientotPerimes.text = "Bientôt périmés : $nombreBientotPerimes"
@@ -412,7 +415,8 @@ class DashboardActivity : AppCompatActivity(), View.OnClickListener {
     class ProduitAdapter(
         private val context: Context,
         private val list: ArrayList<HashMap<String, String>>,
-        private val onDeleteClick: (String) -> Unit
+        private val onDeleteClick: (String) -> Unit,
+        private val onUpdateClick: (String) -> Unit
     ) : BaseAdapter() {
         override fun getCount(): Int = list.size
         override fun getItem(position: Int): Any = list[position]
@@ -450,8 +454,8 @@ class DashboardActivity : AppCompatActivity(), View.OnClickListener {
             listOf(item01, item02, item03, item04, item05, item06, item07)
                 .forEach { it.setTextColor(textColor) }
 
-            modifierButton.setOnClickListener{
-
+            modifierButton.setOnClickListener {
+                item["id"]?.let(onUpdateClick)
             }
 
             deleteButton.setOnClickListener {
