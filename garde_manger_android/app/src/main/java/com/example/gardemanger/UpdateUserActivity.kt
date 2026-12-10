@@ -11,6 +11,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.BufferedReader
@@ -83,7 +84,14 @@ class UpdateUserActivity : AppCompatActivity(), View.OnClickListener {
         var i : Intent;
         when(v.getId()) {
             R.id.retour_button_update_user -> {
-                finish();
+                AlertDialog.Builder(this)
+                    .setTitle("Modification de vos informations")
+                    .setMessage("Êtes-vous sûr de vouloir annuler toutes les modifications ?")
+                    .setNegativeButton("Non", null)
+                    .setPositiveButton("Oui") { _, _ ->
+                        finish()
+                    }
+                    .show()
             }
 
             R.id.pwddisplaybuttonsignup2 -> {
