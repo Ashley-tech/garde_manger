@@ -419,6 +419,23 @@
   </div>
 </div>
 <div
+  *ngIf="confirmationAnnulationModificationCompteVisible"
+  class="confirmation-overlay"
+>
+  <div class="confirmation-modal">
+    <h2>Annuler la modification du compte ?</h2>
+    <p>Les informations saisies, y compris le nouveau mot de passe, seront perdues. Voulez-vous vraiment abandonner ?</p>
+    <div class="confirmation-buttons">
+      <button type="button" class="cancel-button" (click)="continuerModificationCompte()">
+        Continuer la modification
+      </button>
+      <button type="button" class="delete-button" (click)="confirmerAnnulationModificationCompte()">
+        Abandonner
+      </button>
+    </div>
+  </div>
+</div>
+<div
   *ngIf="formAddProduitVisible"
   class="confirmation-overlay"
 >
@@ -474,6 +491,23 @@
   </div>
 </div>
 <div
+  *ngIf="confirmationAnnulationAjoutProduitVisible"
+  class="confirmation-overlay"
+>
+  <div class="confirmation-modal">
+    <h2>Annuler l'ajout du produit ?</h2>
+    <p>Les informations saisies seront perdues. Voulez-vous vraiment abandonner ?</p>
+    <div class="confirmation-buttons">
+      <button type="button" class="cancel-button" (click)="continuerAjoutProduit()">
+        Continuer la saisie
+      </button>
+      <button type="button" class="delete-button" (click)="confirmerAnnulationAjoutProduit()">
+        Abandonner
+      </button>
+    </div>
+  </div>
+</div>
+<div
   *ngIf="formUpdateProduitVisible"
   class="confirmation-overlay"
 >
@@ -526,6 +560,23 @@
         <button type="submit" class="confirm-button">Modifier ce produit</button>
       </div>
     </form>
+  </div>
+</div>
+<div
+  *ngIf="confirmationAnnulationModificationProduitVisible"
+  class="confirmation-overlay"
+>
+  <div class="confirmation-modal">
+    <h2>Annuler la modification du produit ?</h2>
+    <p>Les informations saisies seront perdues. Voulez-vous vraiment abandonner ?</p>
+    <div class="confirmation-buttons">
+      <button type="button" class="cancel-button" (click)="continuerModificationProduit()">
+        Continuer la saisie
+      </button>
+      <button type="button" class="delete-button" (click)="confirmerAnnulationModificationProduit()">
+        Abandonner
+      </button>
+    </div>
   </div>
 </div>
 <div

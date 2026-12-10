@@ -14,6 +14,7 @@ export class NewPasswordComponent implements OnInit {
 
   passwordVisible = false;
   passwordConfirmationVisible = false;
+  confirmationAnnulationVisible = false;
 
   canSubmit = false;
 
@@ -78,6 +79,19 @@ export class NewPasswordComponent implements OnInit {
 
   goBack(): void{
     window.location.href = ""
+  }
+
+  annulerChangementMotDePasse(): void {
+    this.confirmationAnnulationVisible = true;
+  }
+
+  continuerChangementMotDePasse(): void {
+    this.confirmationAnnulationVisible = false;
+  }
+
+  confirmerAnnulationChangementMotDePasse(): void {
+    this.confirmationAnnulationVisible = false;
+    this.goBack();
   }
 
   async validate(event: Event): Promise<void> { 

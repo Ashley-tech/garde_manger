@@ -69,6 +69,9 @@ export class DashboardComponent implements OnInit {
 
   confirmationDeleteAccountVisible = false;
   confirmationDeleteProductVisible = false;
+  confirmationAnnulationAjoutProduitVisible = false;
+  confirmationAnnulationModificationProduitVisible = false;
+  confirmationAnnulationModificationCompteVisible = false;
   formAddProduitVisible = false;
 
   formModifierCompte = false;
@@ -283,12 +286,43 @@ export class DashboardComponent implements OnInit {
   }
 
   annulerAjoutProduit(): void {
+    this.confirmationAnnulationAjoutProduitVisible = true;
+  }
+
+  continuerAjoutProduit(): void {
+    this.confirmationAnnulationAjoutProduitVisible = false;
+  }
+
+  confirmerAnnulationAjoutProduit(): void {
+    this.confirmationAnnulationAjoutProduitVisible = false;
     this.formAddProduitVisible = false;
   }
 
-  annulerModifierCompte(): void {
+  continuerModificationProduit(): void {
+    this.confirmationAnnulationModificationProduitVisible = false;
+  }
+
+  annulerModificationProduit(): void {
+    this.confirmationAnnulationModificationProduitVisible = true;
+  }
+
+  confirmerAnnulationModificationProduit(): void {
+    this.confirmationAnnulationModificationProduitVisible = false;
+    this.formUpdateProduitVisible = false;
+  }
+
+  continuerModificationCompte(): void {
+    this.confirmationAnnulationModificationCompteVisible = false;
+  }
+
+  confirmerAnnulationModificationCompte(): void {
+    this.confirmationAnnulationModificationCompteVisible = false;
     this.formModifierCompte = false;
     this.profilVisible = true;
+  }
+
+  annulerModifierCompte(): void {
+    this.confirmationAnnulationModificationCompteVisible = true;
   }
 
   async modifierCompte(event: Event): Promise<void> {
@@ -414,7 +448,7 @@ export class DashboardComponent implements OnInit {
   }
 
   annulerModifierProduit(): void {
-    this.formUpdateProduitVisible = false;
+    this.confirmationAnnulationModificationProduitVisible = true;
   }
 
   openModifierProduit(id: number): void {
