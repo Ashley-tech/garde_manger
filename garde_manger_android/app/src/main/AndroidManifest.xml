@@ -16,6 +16,9 @@
         android:theme="@style/Theme.GardeManger"
         tools:targetApi="31">
         <activity
+            android:name=".UpdateUserActivity"
+            android:exported="false" />
+        <activity
             android:name=".NewProductActivity"
             android:exported="false" />
         <activity

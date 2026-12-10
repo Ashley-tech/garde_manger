@@ -17,6 +17,10 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 class UserActivity : AppCompatActivity(), View.OnClickListener {
+    companion object {
+        private const val REQUEST_UPDATE_USER = 1
+    }
+
     lateinit var modifier : Button;
     lateinit var deconnect : Button;
     lateinit var deleteB : Button;
@@ -27,6 +31,8 @@ class UserActivity : AppCompatActivity(), View.OnClickListener {
     lateinit var localizer : TextView
     var compteId="0"
     var email = ""
+    var mdp = ""
+    lateinit var mdpT: TextView;
     lateinit var melT : TextView;
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,6 +54,7 @@ class UserActivity : AppCompatActivity(), View.OnClickListener {
         fct = findViewById(R.id.fctLbl)
         bnt = findViewById(R.id.birthLabel)
         localizer = findViewById(R.id.localizationLbl)
+        mdpT = findViewById(R.id.mdpLabel)
 
         if (compteId.isBlank()) {
             Toast.makeText(this, "Identifiant de compte introuvable.", Toast.LENGTH_LONG).show()
@@ -59,6 +66,7 @@ class UserActivity : AppCompatActivity(), View.OnClickListener {
     private data class InformationsCompte(
         val nomComplet: String,
         val email: String,
+        var mdp: String,
         val dateNaissance: String,
         val adresse: String,
         val fonction: String
@@ -100,6 +108,7 @@ class UserActivity : AppCompatActivity(), View.OnClickListener {
                     nomComplet = listOf(valeur("prenom"), valeur("nom").uppercase())
                         .filter { it.isNotBlank() }
                         .joinToString(" "),
+                    mdp = valeur("mdp"),
                     email = valeur("email"),
                     dateNaissance = valeur("dateNaissance"),
                     adresse = adresse,
@@ -131,6 +140,11 @@ class UserActivity : AppCompatActivity(), View.OnClickListener {
             bnt.text = "Date de naissance : ${result.dateNaissance}"
             localizer.text = "Adresse : ${result.adresse}"
             fct.text = "Fonction : ${result.fonction}"
+            mdpT.text = "Mot de passe : "
+            mdp = result.mdp;
+            for (i in 0 until result.mdp.length){
+                mdpT.setText(mdpT.text.toString() + "*")
+            }
         }
     }
     override fun onClick(v: View) {
@@ -140,7 +154,8 @@ class UserActivity : AppCompatActivity(), View.OnClickListener {
                 finish()
             }
             R.id.update_user_button -> {
-
+                i = Intent(this,UpdateUserActivity::class.java).putExtra("mdp",mdp);
+                startActivityForResult(i, REQUEST_UPDATE_USER);
             }
             R.id.logout_button -> {
                 AlertDialog.Builder(this)
@@ -170,6 +185,13 @@ class UserActivity : AppCompatActivity(), View.OnClickListener {
                     }
                     .show()
             }
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQUEST_UPDATE_USER && resultCode == RESULT_OK) {
+            AsyncChargerInformations().execute()
         }
     }
 

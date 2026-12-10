@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".UpdateUserActivity">
+
+    <TextView
+        android:id="@+id/logouu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textColor="@color/bleu_nav"
+        android:textSize="25dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/update_user_title"/>
+
+    <TextView
+        android:id="@+id/update_user_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Modification de vos informations"
+        android:textSize="15dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/editTextLNU"
+        app:layout_constraintTop_toBottomOf="@id/logouu"/>
+
+    <EditText
+        android:id="@+id/editTextLNU"
+        android:layout_width="0dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="textPersonName"
+        android:hint="Nom*"
+        app:layout_constraintBottom_toTopOf="@id/editTextEmailU"
+        app:layout_constraintEnd_toStartOf="@id/editTextFNU"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/update_user_title"/>
+
+    <EditText
+        android:id="@+id/editTextFNU"
+        android:layout_width="0dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="textPersonName"
+        android:hint="Prénom*"
+        app:layout_constraintTop_toBottomOf="@id/update_user_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/editTextLNU"
+        app:layout_constraintBottom_toTopOf="@id/editTextEmailU"/>
+
+    <EditText
+        android:id="@+id/editTextEmailU"
+        android:layout_width="0dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Mail*"
+        android:inputType="textEmailAddress"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/editTextLNU"
+        app:layout_constraintBottom_toTopOf="@id/editTextNewPassword2"/>
+
+    <EditText
+        android:id="@+id/editTextNewPassword2"
+        android:layout_width="0dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Nouveau mot de passe (Aucune modification si laissé vide)"
+        android:inputType="textPassword"
+        app:layout_constraintBottom_toTopOf="@id/editTextNewPasswordReconfirm2"
+        app:layout_constraintEnd_toStartOf="@+id/pwddisplaybuttonsignup2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/editTextEmailU" />
+
+    <Button
+        android:id="@+id/pwddisplaybuttonsignup2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/grey_7"
+        android:text="Dé-masquer"
+        android:textColor="@color/black"
+        app:layout_constraintBottom_toTopOf="@+id/pwdreconfirmdisplaybuttonsignup2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/editTextNewPassword2"
+        app:layout_constraintTop_toBottomOf="@id/editTextEmailU"/>
+
+    <EditText
+        android:id="@+id/editTextNewPasswordReconfirm2"
+        android:layout_width="0dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Confirmer le mot de passe (Aucune modification si laissé vide)"
+        android:inputType="textPassword"
+        app:layout_constraintEnd_toStartOf="@+id/pwdreconfirmdisplaybuttonsignup2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/editTextNewPassword2"
+        app:layout_constraintBottom_toTopOf="@id/editTextDNU"/>
+
+    <Button
+        android:id="@+id/pwdreconfirmdisplaybuttonsignup2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/grey_7"
+        android:text="Dé-masquer"
+        android:textColor="@color/black"
+        app:layout_constraintStart_toEndOf="@id/editTextNewPasswordReconfirm2"
+        app:layout_constraintTop_toBottomOf="@id/pwddisplaybuttonsignup2"
+        app:layout_constraintBottom_toTopOf="@+id/editTextAddressU"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/editTextDNU"
+        android:layout_width="0dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Date de naissance*"
+        android:inputType="date"
+        app:layout_constraintBottom_toTopOf="@+id/editTextAddressComplementU"
+        app:layout_constraintEnd_toStartOf="@+id/editTextAddressU"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/editTextNewPasswordReconfirm2" />
+
+    <EditText
+        android:id="@+id/editTextAddressU"
+        android:layout_width="0dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="textPostalAddress"
+        android:hint="Adresse"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/editTextDNU"
+        app:layout_constraintTop_toBottomOf="@id/pwdreconfirmdisplaybuttonsignup2"
+        app:layout_constraintBottom_toTopOf="@id/editTextCPU"/>
+
+    <EditText
+        android:id="@+id/editTextAddressComplementU"
+        android:layout_width="0dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="textPostalAddress"
+        android:hint="Complément d'adresse"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/editTextCPU"
+        app:layout_constraintTop_toBottomOf="@id/editTextDNU"
+        app:layout_constraintBottom_toTopOf="@id/editTextCityU"/>
+
+    <EditText
+        android:id="@+id/editTextCPU"
+        android:layout_width="0dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="number"
+        android:hint="Code postal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/editTextPaysU"
+        app:layout_constraintTop_toBottomOf="@id/editTextAddressU"
+        app:layout_constraintStart_toEndOf="@id/editTextAddressComplementU"/>
+
+    <EditText
+        android:id="@+id/editTextCityU"
+        android:layout_width="0dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Ville"
+        android:inputType="text"
+        app:layout_constraintBottom_toTopOf="@+id/editTextFunctionU"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/editTextPaysU"
+        app:layout_constraintTop_toBottomOf="@id/editTextAddressComplementU"/>
+
+    <EditText
+        android:id="@+id/editTextPaysU"
+        android:layout_width="0dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Pays"
+        android:inputType="text"
+        app:layout_constraintTop_toBottomOf="@id/editTextCPU"
+        app:layout_constraintStart_toEndOf="@id/editTextCityU"
+        app:layout_constraintBottom_toTopOf="@+id/editTextFunctionU"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/editTextFunctionU"
+        android:layout_width="0dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        android:gravity="start|top"
+        android:inputType="textMultiLine"
+        android:hint="Votre fonction"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/validate_update_user_button"
+        app:layout_constraintTop_toBottomOf="@id/editTextPaysU" />
+
+    <Button
+        android:id="@+id/retour_button_update_user"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Retour"
+        android:backgroundTint="@color/white"
+        android:textColor="@color/bleu_nav"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/validate_update_user_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/editTextFunctionU" />
+
+    <Button
+        android:id="@+id/validate_update_user_button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Valider l'inscription"
+        android:backgroundTint="@color/bleu_nav"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/retour_button_update_user"
+        app:layout_constraintTop_toBottomOf="@+id/editTextFunctionU" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
