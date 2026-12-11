@@ -37,16 +37,16 @@
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="WSr-th-kf0">
-                                <rect key="frame" x="64" y="361" width="274" height="34"/>
+                                <rect key="frame" x="64" y="361" width="238" height="34"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xpq-Uj-LB7">
-                                <rect key="frame" x="97" y="403" width="209" height="35"/>
+                                <rect key="frame" x="310" y="361" width="84" height="35"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Afficher le mot de passe"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Afficher"/>
                                 <connections>
                                     <action selector="displayPwd:" destination="kgK-BB-WDj" eventType="touchUpInside" id="FXt-E7-Xal"/>
                                 </connections>
@@ -69,6 +69,26 @@
                                     <segue destination="3Pu-Nw-L28" kind="show" id="g8m-nS-Uce"/>
                                 </connections>
                             </button>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Zvu-WB-Her">
+                                <rect key="frame" x="107" y="403" width="190" height="35"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Mot de passe oublié ?"/>
+                                <connections>
+                                    <segue destination="kuu-Ad-dHk" kind="show" id="gtq-b1-HXv"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nm4-pp-UuF">
+                                <rect key="frame" x="20" y="486" width="374" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="r8K-Vh-05N">
+                                <rect key="frame" x="181" y="446" width="41" height="44"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </activityIndicatorView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="UaR-cH-eo8"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -76,7 +96,9 @@
                     <navigationItem key="navigationItem" id="Kvo-Vi-i7O"/>
                     <connections>
                         <outlet property="displayBtn" destination="Xpq-Uj-LB7" id="Ngb-QA-Dfg"/>
+                        <outlet property="loadingIcon" destination="r8K-Vh-05N" id="m7h-7e-p26"/>
                         <outlet property="melt" destination="70A-cY-BpI" id="jcH-d5-a8F"/>
+                        <outlet property="message_result" destination="nm4-pp-UuF" id="xeG-y7-67R"/>
                         <outlet property="pwt" destination="WSr-th-kf0" id="Cnl-SN-sBs"/>
                     </connections>
                 </viewController>
@@ -189,7 +211,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="zg1-Qs-5bC" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-317" y="-1354"/>
+            <point key="canvasLocation" x="-249" y="73"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="1lj-wW-PYy">
@@ -237,12 +259,12 @@
             </objects>
             <point key="canvasLocation" x="1433" y="73"/>
         </scene>
-        <!--View Controller-->
+        <!--Forgot Password View Controller-->
         <scene sceneID="y5G-MC-SCk">
             <objects>
-                <viewController id="kuu-Ad-dHk" sceneMemberID="viewController">
+                <viewController id="kuu-Ad-dHk" customClass="ForgotPasswordViewController" customModule="garde_manger_ios" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="VJl-tG-dUw">
-                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="886"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Garde-manger" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="elN-vz-wMI">
@@ -259,14 +281,33 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sLT-gj-37R">
+                                <rect key="frame" x="168" y="517" width="79" height="35"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Vérifier"/>
+                                <connections>
+                                    <action selector="findUser:" destination="kuu-Ad-dHk" eventType="touchUpInside" id="RfP-OH-kSO"/>
+                                </connections>
+                            </button>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Email*" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="e5m-QJ-d9l">
+                                <rect key="frame" x="74" y="323" width="231" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="hXx-jV-jVx"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <navigationItem key="navigationItem" id="okZ-03-DGc"/>
+                    <connections>
+                        <outlet property="melt" destination="e5m-QJ-d9l" id="yL2-fc-to9"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="c9b-xp-LJ3" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="555" y="50"/>
+            <point key="canvasLocation" x="553.62318840579712" y="49.553571428571423"/>
         </scene>
         <!--Signup View Controller-->
         <scene sceneID="pP5-i4-TVA">

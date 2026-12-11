@@ -11,7 +11,10 @@ class LoginViewController: UIViewController {
 
     @IBOutlet weak var melt: UITextField!
     @IBOutlet weak var pwt: UITextField!
+    @IBOutlet weak var message_result: UILabel!
+    @IBOutlet weak var loadingIcon: UIActivityIndicatorView!
     @IBOutlet weak var displayBtn: UIButton!
+    let baseURL = Bundle.main.object(forInfoDictionaryKey: "API_BASE_URL") as? String ?? ""
     override func viewDidLoad() {
         super.viewDidLoad()
     }
@@ -31,7 +34,65 @@ class LoginViewController: UIViewController {
             animated: true
         )
     }
+    func regexCheck(_ regex: String, _ str: String) -> Bool {
+        return str.range(of: regex, options: .regularExpression) != nil
+    }
     @IBAction func connecter(_ sender: Any) {
+        message_result.text = ""
+        guard
+            let email = melt.text, !email.isEmpty,
+            let mdp = pwt.text, !mdp.isEmpty
+        else {
+            message_result.text = "Tous les champs sont obligatoires"
+            message_result.textColor = .red
+            return
+        }
+        let regexMail = #"^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#
+        guard regexCheck(regexMail, email)
+        else {
+            message_result.text = "Votre mail que vous avez saisine respecte pas la norme classique"
+            message_result.textColor = .red
+            return
+        }
+        loadingIcon.isHidden = false
+        loadingIcon.startAnimating()
+            // ⚠️ Remplace par ton IP locale
+            let url = URL(string: baseURL+"/api/login")!
+
+            var request = URLRequest(url: url)
+
+            request.httpMethod = "POST"
+
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+            // Corps JSON
+            let body: [String: String] = [
+                "email": email,
+                "mdp": mdp
+            ]
+
+            request.httpBody = try? JSONSerialization.data(withJSONObject: body)
+
+            URLSession.shared.dataTask(with: request) { data, response, error in
+                DispatchQueue.main.async {
+                    self.loadingIcon.stopAnimating()
+                    self.loadingIcon.isHidden = true
+
+                    if let error = error {
+                        self.message_result.text = error.localizedDescription
+                        self.message_result.textColor = .red
+                        return
+                    }
+
+                    guard let data = data else {
+                        self.message_result.text = "Aucune réponse serveur"
+                        self.message_result.textColor = .red
+                        return
+                    }
+
+                    // Traitement de la réponse...
+                }
+            }.resume()
     }
     @IBAction func displayPwd(_ sender: Any) {
         let existingText = pwt.text
@@ -50,9 +111,9 @@ class LoginViewController: UIViewController {
             pwt.insertText(text)
         }
         if isSecure {
-            displayBtn.setTitle("Afficher le mot de passe", for: .normal)
+            displayBtn.setTitle("Afficher", for: .normal)
         } else {
-            displayBtn.setTitle("Masquer le mot de passe", for: .normal)
+            displayBtn.setTitle("Masquer", for: .normal)
         }
     }
 }

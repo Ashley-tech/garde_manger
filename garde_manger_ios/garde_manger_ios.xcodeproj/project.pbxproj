@@ -6,7 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		ABD3878030CC7BEC00EA25B7 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = ABD3877F30CC7BE500EA25B7 /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		ABD3877F30CC7BE500EA25B7 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		ABDC457A30CB290000F7768B /* garde_manger_ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = garde_manger_ios.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -45,6 +50,7 @@
 		ABDC457130CB290000F7768B = {
 			isa = PBXGroup;
 			children = (
+				ABD3877F30CC7BE500EA25B7 /* .gitignore */,
 				ABDC457C30CB290000F7768B /* garde_manger_ios */,
 				ABDC457B30CB290000F7768B /* Products */,
 			);
@@ -122,6 +128,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ABD3878030CC7BEC00EA25B7 /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
