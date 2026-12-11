@@ -13,7 +13,7 @@ Back-end :
 Commande à lancer en local :
 -.\mvnw spring-boot:run -Dspring-boot.run.profiles=local (CMD Windows)
 -.\mvnw spring-boot:run "-Dspring-boot.run.profiles=local" (PowerShell)
--./mvnw spring-boot:run -Dspring-boot.run.profiles=local (Linux et MacOS)
+-mvn spring-boot:run -Dspring-boot.run.profiles=local (Linux et MacOS)
 -.\mvnw.cmd -Dtest=[nom de classe de test] test (Powershell - Tests uniques)
 
 Front-end :
