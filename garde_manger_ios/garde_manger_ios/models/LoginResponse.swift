@@ -10,5 +10,5 @@ import Foundation
 struct LoginResponse: Codable {
     let message: String
     let success: Bool
-    let compteid: Int
+    let userId: Int?
 }

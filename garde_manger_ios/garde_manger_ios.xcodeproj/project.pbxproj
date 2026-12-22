@@ -12,6 +12,7 @@
 
 /* Begin PBXFileReference section */
 		ABD3877F30CC7BE500EA25B7 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		ABD3878030CC7BE500EA25B8 /* Config */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Config; path = garde_manger_ios/Config/Config; sourceTree = "<group>"; };
 		ABDC457A30CB290000F7768B /* garde_manger_ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = garde_manger_ios.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -47,12 +48,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		ABA6488230DAD15300419A40 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				ABD3878030CC7BE500EA25B8 /* Config */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
 		ABDC457130CB290000F7768B = {
 			isa = PBXGroup;
 			children = (
 				ABD3877F30CC7BE500EA25B7 /* .gitignore */,
 				ABDC457C30CB290000F7768B /* garde_manger_ios */,
 				ABDC457B30CB290000F7768B /* Products */,
+				ABA6488230DAD15300419A40 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -147,6 +157,7 @@
 /* Begin XCBuildConfiguration section */
 		ABDC458E30CB290A00F7768B /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = ABD3878030CC7BE500EA25B8 /* Config */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -174,6 +185,7 @@
 		};
 		ABDC458F30CB290A00F7768B /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = ABD3878030CC7BE500EA25B8 /* Config */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;

@@ -19,3 +19,7 @@ Commande à lancer en local :
 Front-end :
 -ng generate component [nom_du_composant] : Créer une nouvelle interface
 -Pour démarrer le serveur correctement : ng serve --host 0.0.0.0
+
+iOS :
+Créer un fichier dans Config/Config et renseigner API_BASE_URL. La nomenclature dot se présenter comme ceci : http:/$()/[hote_terminal]:[port_back_end]. Attention, vous devez modifier l'hote en fonction de votre connexion Internet
+Pour cela, aller dans Paramètres -> Réseau -> Wi-Fi/Ethernet -> Détails du réseau connecté -> Adresse IP (à copier)

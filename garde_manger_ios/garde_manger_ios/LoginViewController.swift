@@ -14,9 +14,16 @@ class LoginViewController: UIViewController {
     @IBOutlet weak var message_result: UILabel!
     @IBOutlet weak var loadingIcon: UIActivityIndicatorView!
     @IBOutlet weak var displayBtn: UIButton!
-    let baseURL = Bundle.main.object(forInfoDictionaryKey: "API_BASE_URL") as? String ?? ""
+    let baseURL = Bundle.main.object(forInfoDictionaryKey: "API_BASE_URL") as? String ?? "http://192.168.1.25:8080"
     override func viewDidLoad() {
         super.viewDidLoad()
+        loadingIcon.isHidden = true
+        loadingIcon.stopAnimating()
+        print(baseURL)
+        pwt.isSecureTextEntry = true
+        pwt.textContentType = .password
+        pwt.autocorrectionType = .no
+        displayBtn.setTitle("Afficher", for: .normal)
     }
     private func loginSuccess(compteId: String, compteEmail: String) {
         // Enregistrer la session
@@ -40,59 +47,99 @@ class LoginViewController: UIViewController {
     @IBAction func connecter(_ sender: Any) {
         message_result.text = ""
         guard
-            let email = melt.text, !email.isEmpty,
+            let email = melt.text?.trimmingCharacters(in: .whitespacesAndNewlines),
+            !email.isEmpty,
             let mdp = pwt.text, !mdp.isEmpty
         else {
             message_result.text = "Tous les champs sont obligatoires"
             message_result.textColor = .red
             return
         }
+
         let regexMail = #"^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#
-        guard regexCheck(regexMail, email)
-        else {
-            message_result.text = "Votre mail que vous avez saisine respecte pas la norme classique"
+        guard regexCheck(regexMail, email) else {
+            message_result.text = "Votre adresse email ne respecte pas le format classique"
             message_result.textColor = .red
             return
         }
+
         loadingIcon.isHidden = false
         loadingIcon.startAnimating()
-            // ⚠️ Remplace par ton IP locale
-            let url = URL(string: baseURL+"/api/login")!
 
-            var request = URLRequest(url: url)
+        guard let url = URL(string: baseURL + "/login") else {
+            loadingIcon.stopAnimating()
+            loadingIcon.isHidden = true
+            message_result.text = "URL de connexion invalide"
+            message_result.textColor = .red
+            return
+        }
 
-            request.httpMethod = "POST"
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
-            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        let body: [String: String] = [
+            "email": email,
+            "password": mdp
+        ]
 
-            // Corps JSON
-            let body: [String: String] = [
-                "email": email,
-                "mdp": mdp
-            ]
+        do {
+            request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        } catch {
+            loadingIcon.stopAnimating()
+            loadingIcon.isHidden = true
+            message_result.text = "Impossible de préparer la requête"
+            message_result.textColor = .red
+            return
+        }
 
-            request.httpBody = try? JSONSerialization.data(withJSONObject: body)
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            DispatchQueue.main.async {
+                self.loadingIcon.stopAnimating()
+                self.loadingIcon.isHidden = true
 
-            URLSession.shared.dataTask(with: request) { data, response, error in
-                DispatchQueue.main.async {
-                    self.loadingIcon.stopAnimating()
-                    self.loadingIcon.isHidden = true
-
-                    if let error = error {
-                        self.message_result.text = error.localizedDescription
-                        self.message_result.textColor = .red
-                        return
-                    }
-
-                    guard let data = data else {
-                        self.message_result.text = "Aucune réponse serveur"
-                        self.message_result.textColor = .red
-                        return
-                    }
-
-                    // Traitement de la réponse...
+                if let error = error {
+                    self.message_result.text = error.localizedDescription
+                    self.message_result.textColor = .red
+                    return
                 }
-            }.resume()
+
+                if let httpResponse = response as? HTTPURLResponse,
+                   !(200...299).contains(httpResponse.statusCode) {
+                    self.message_result.text = "Le serveur a répondu avec le code \(httpResponse.statusCode)"
+                    self.message_result.textColor = .red
+                    return
+                }
+
+                guard let data = data else {
+                    self.message_result.text = "Aucune réponse serveur"
+                    self.message_result.textColor = .red
+                    return
+                }
+
+                do {
+                    let decoded = try JSONDecoder().decode(LoginResponse.self, from: data)
+
+                    if decoded.success {
+                        self.message_result.text = decoded.message
+                        self.message_result.textColor = .green
+
+                        if let userId = decoded.userId {
+                            self.loginSuccess(
+                                compteId: String(userId),
+                                compteEmail: email
+                            )
+                        }
+                    } else {
+                        self.message_result.text = decoded.message
+                        self.message_result.textColor = .red
+                    }
+                } catch {
+                    self.message_result.text = "Réponse invalide du serveur"
+                    self.message_result.textColor = .red
+                }
+            }
+        }.resume()
     }
     @IBAction func displayPwd(_ sender: Any) {
         let existingText = pwt.text
